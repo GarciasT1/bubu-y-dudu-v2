@@ -1,0 +1,29 @@
+package garciast416.bubududu;
+
+import garciast416.bubududu.entity.CutePetEntity;
+import garciast416.bubududu.registry.ModEntities;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraft.world.item.CreativeModeTabs;
+import garciast416.bubududu.registry.ModItems;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = BubuDuduPets.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+public final class CommonEvents {
+    @SubscribeEvent
+    public static void registerAttributes(EntityAttributeCreationEvent event) {
+        event.put(ModEntities.BUBU.get(), CutePetEntity.createAttributes().build());
+        event.put(ModEntities.DUDU.get(), CutePetEntity.createAttributes().build());
+    }
+
+    @SubscribeEvent
+    public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(ModItems.BUBU_SPAWN_EGG);
+            event.accept(ModItems.DUDU_SPAWN_EGG);
+        }
+    }
+
+    private CommonEvents() {}
+}

@@ -1,0 +1,25 @@
+package garciast416.bubududu.registry;
+
+import garciast416.bubududu.BubuDuduPets;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModItems {
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, BubuDuduPets.MOD_ID);
+
+    public static final RegistryObject<Item> BUBU_SPAWN_EGG =
+            ITEMS.register("bubu_spawn_egg",
+                    () -> new SpawnEggItem(ModEntities.BUBU, 0xF4F4F4, 0x282828,
+                            new Item.Properties()));
+
+    public static final RegistryObject<Item> DUDU_SPAWN_EGG =
+            ITEMS.register("dudu_spawn_egg",
+                    () -> new SpawnEggItem(ModEntities.DUDU, 0x9A603C, 0x4B2B1D,
+                            new Item.Properties()));
+
+    private ModItems() {}
+}

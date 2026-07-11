@@ -1,0 +1,42 @@
+package garciast416.bubududu.registry;
+
+import garciast416.bubududu.BubuDuduPets;
+import garciast416.bubududu.entity.CutePetEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModEntities {
+    public static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BubuDuduPets.MOD_ID);
+
+    public static final RegistryObject<EntityType<CutePetEntity>> BUBU =
+            ENTITIES.register("bubu", () ->
+                    EntityType.Builder.of(
+                                    (type, level) -> {
+                                        CutePetEntity pet = new CutePetEntity(type, level);
+                                        pet.setVariant(0);
+                                        return pet;
+                                    },
+                                    MobCategory.CREATURE)
+                            .sized(0.55F, 0.90F)
+                            .clientTrackingRange(8)
+                            .build("bubu"));
+
+    public static final RegistryObject<EntityType<CutePetEntity>> DUDU =
+            ENTITIES.register("dudu", () ->
+                    EntityType.Builder.of(
+                                    (type, level) -> {
+                                        CutePetEntity pet = new CutePetEntity(type, level);
+                                        pet.setVariant(1);
+                                        return pet;
+                                    },
+                                    MobCategory.CREATURE)
+                            .sized(0.55F, 0.90F)
+                            .clientTrackingRange(8)
+                            .build("dudu"));
+
+    private ModEntities() {}
+}
